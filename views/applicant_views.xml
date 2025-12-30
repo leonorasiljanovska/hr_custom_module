@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit applicant form -->
+    <record id="view_hr_applicant_form_inherit_custom" model="ir.ui.view">
+        <field name="name">hr.applicant.form.custom</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Candidate extra fields (Form 2) -->
+            <group position="inside">
+                <group string="Candidate Details">
+                    <field name="city"/>
+                    <field name="years_experience"/>
+                    <field name="linkedin_url"/>
+                    <field name="portfolio_url"/>
+                    <field name="motivation_letter"/>
+                    <field name="resume_filename" readonly="1"/>
+                    <field name="latest_evaluation_total" readonly="1"/>
+                    <field name="average_evaluation_total" readonly="1"/>
+                </group>
+                <group string="Additional">
+                    <field name="extra_notes"/>
+                </group>
+            </group>
+
+            <!-- HR Review + Evaluations (Forms 3 & 5) -->
+            <notebook position="inside">
+                <page string="HR Review">
+                    <group>
+                        <field name="application_status_custom"/>
+                    </group>
+                    <group>
+                        <field name="cv_score"/>
+                        <field name="portfolio_score"/>
+                    </group>
+                    <group>
+                        <field name="hr_internal_notes"/>
+                        <field name="rejection_reason"/>
+                    </group>
+                    <group string="Interview Planning">
+                        <field name="interview_type"/>
+                        <field name="interview_location"/>
+                        <field name="interview_datetime"/>
+                    </group>
+                </page>
+
+            </notebook>
+
+        </field>
+    </record>
+</odoo>

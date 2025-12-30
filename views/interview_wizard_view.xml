@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_interview_schedule_form" model="ir.ui.view">
+        <field name="name">hr.interview.schedule.wizard.form</field>
+        <field name="model">hr.interview.schedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Schedule Interview">
+                <group>
+                    <field name="applicant_id"/>
+                    <field name="job_id"/>
+                    <field name="date"/>
+                    <field name="interview_type"/>
+                    <field name="location"/>
+                    <field name="interviewer_ids"/>
+                    <field name="notes"/>
+                </group>
+                <footer>
+                    <button string="Schedule"
+                            type="object"
+                            name="action_schedule"
+                            class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_interview_schedule_wizard" model="ir.actions.act_window">
+        <field name="name">Schedule Interview</field>
+        <field name="res_model">hr.interview.schedule.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_applicant_id': active_id}</field>
+    </record>
+
+    <record id="hr_applicant_form_inherit_interview" model="ir.ui.view">
+        <field name="name">hr.applicant.form.interview.button</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button string="Schedule Interview"
+                        type="action"
+                        class="btn-primary"
+                        name="%(hr_custom_module.action_interview_schedule_wizard)d"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+
+
+

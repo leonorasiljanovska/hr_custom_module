@@ -1,0 +1,8 @@
+<odoo>
+    <record id="action_interview_schedule_wizard" model="ir.actions.act_window">
+        <field name="name">Schedule Interview</field>
+        <field name="res_model">hr.interview.schedule.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

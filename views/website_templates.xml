@@ -1,0 +1,148 @@
+<odoo>
+    <template id="job_apply_template" name="Job Apply Page">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <h1>Job Application</h1>
+
+                <form action="/jobs/apply/submit" method="post" enctype="multipart/form-data">
+
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" class="form-control" required="required"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" required="required"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" name="phone" class="form-control"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" name="city" class="form-control"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Years of Experience</label>
+                        <input type="number" name="years_experience" class="form-control"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>LinkedIn</label>
+                        <input type="text" name="linkedin" class="form-control"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Portfolio</label>
+                        <input type="text" name="portfolio" class="form-control"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Motivation (cover letter)</label>
+                        <textarea name="motivation" class="form-control"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea name="notes" class="form-control"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Resume</label>
+                        <input type="file" name="resume" class="form-control"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Position</label>
+                        <select name="job_id" class="form-control" required="required">
+                            <t t-foreach="jobs" t-as="job">
+                                <option t-att-value="job.id">
+                                    <t t-esc="job.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary mt-3" type="submit">Submit</button>
+                </form>
+
+                <div class="mt-4">
+                    <a href="/application/status" class="btn btn-link">Check application status</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="job_apply_success" name="Job Apply Success">
+        <t t-call="website.layout">
+            <div class="container py-5 text-center">
+                <h2>Application Submitted</h2>
+                <p>Thank you for applying. Our HR team will contact you.</p>
+                <p><a href="/application/status">Check application status</a></p>
+            </div>
+        </t>
+    </template>
+
+    <template id="job_apply_error" name="Job Apply Error">
+        <t t-call="website.layout">
+            <div class="container py-5 text-center">
+                <h2>Submission Error</h2>
+                <div class="alert alert-danger">Sorry — <t t-esc="error"/></div>
+                <p><a href="/jobs/apply">Back to application form</a></p>
+            </div>
+        </t>
+    </template>
+
+    <template id="application_status_form" name="Application Status">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <h2>Check Application Status</h2>
+                <form action="/application/status" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="form-group">
+                        <label>Full name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Your full name"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Your email"/>
+                    </div>
+                    <button class="btn btn-primary mt-3" type="submit">Search</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="application_status_results" name="Application Status Results">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <h2>Application Results</h2>
+                <t t-if="results">
+                    <t t-foreach="results" t-as="row">
+                        <div class="card mb-3 p-3">
+                            <h4><t t-esc="row['app'].name"/> — <small><t t-esc="row['app'].application_status_custom"/></small></h4>
+                            <p>Position: <t t-esc="row['app'].job_id.name"/></p>
+                            <p>Applied on: <t t-esc="row['app'].create_date"/></p>
+                            <p>Notes: <t t-esc="row['app'].extra_notes"/></p>
+                            <t t-if="row['attachment']">
+                                <p><a t-att-href="'/web/content/%s?download=true' % row['attachment'].id">Download Resume</a></p>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+                <t t-if="not results">
+                    <div class="alert alert-info">No applications found for the provided details.</div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+</odoo>

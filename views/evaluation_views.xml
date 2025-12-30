@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_applicant_evaluation_tree" model="ir.ui.view">
+        <field name="name">hr.applicant.evaluation.tree</field>
+        <field name="model">hr.applicant.evaluation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="evaluator_id"/>
+                <field name="interview_date"/>
+                <field name="technical_score"/>
+                <field name="communication_score"/>
+                <field name="culture_fit_score"/>
+                <field name="total_score"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_evaluation_form" model="ir.ui.view">
+        <field name="name">hr.applicant.evaluation.form</field>
+        <field name="model">hr.applicant.evaluation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="applicant_id"/>
+                        <field name="job_id"/>
+                        <field name="evaluator_id"/>
+                        <field name="interview_date"/>
+                    </group>
+                    <group string="Scores">
+                        <field name="technical_score"/>
+                        <field name="communication_score"/>
+                        <field name="culture_fit_score"/>
+                        <field name="total_score" readonly="1"/>
+                    </group>
+                    <group string="Decision">
+                        <field name="final_decision"/>
+                        <field name="expected_salary"/>
+                        <field name="start_date"/>
+                    </group>
+                    <group>
+                        <field name="comment"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Optional menu for evaluations -->
+    <record id="action_hr_applicant_evaluation" model="ir.actions.act_window">
+        <field name="name">Applicant Evaluations</field>
+        <field name="res_model">hr.applicant.evaluation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hr_applicant_evaluation_root"
+              name="Evaluations"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              action="action_hr_applicant_evaluation"/>
+</odoo>

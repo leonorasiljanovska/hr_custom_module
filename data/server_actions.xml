@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server action to recompute status for selected applicants -->
+    <record id="server_action_recompute_applicant_status" model="ir.actions.server">
+        <field name="name">Recompute Applicant Status</field>
+        <!-- Use model XML id (no module prefix) for model mapping -->
+        <field name="model_id" ref="model_hr_applicant"/>
+        <field name="binding_model_id" ref="model_hr_applicant"/>
+        <field name="binding_type">action</field>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code"># Recompute status for selected applicants
+action = env['hr.applicant'].browse(context.get('active_ids'))
+action.action_mass_recompute_status()</field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<odoo>
+    <record id="view_hr_job_simple_form_inherit_custom" model="ir.ui.view">
+        <field name="name">hr.job.simple.custom.fields</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_job_simple_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form[@class='o_hr_job_simple_form']/group" position="inside">
+
+                <separator string="Recruitment Details"/>
+
+                <field name="employment_type"/>
+                <field name="location"/>
+                <field name="application_deadline"/>
+                <field name="hr_responsible_id"/>
+
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

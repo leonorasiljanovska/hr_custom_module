@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+eval_user,Evaluation User,model_hr_applicant_evaluation,hr_custom_module.group_hr_evaluation_user,1,1,1,1
+access_interview_wizard,Interview Wizard,model_hr_interview_schedule_wizard,,1,1,1,1

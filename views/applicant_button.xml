@@ -1,0 +1,16 @@
+<odoo>
+    <record id="hr_applicant_form_inherit_interview" model="ir.ui.view">
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button string="Schedule Interview"
+                        type="action"
+                        class="btn-primary"
+                        name="%(action_interview_schedule_wizard)d"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
